@@ -1,43 +1,34 @@
 package aoc.day.y2026;
 
 import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import aoc.day.AdventOfCodeSolver;
 import aoc.util.parse.Parser;
 
 public class Day01 implements AdventOfCodeSolver {
+
     @Override
     public Object solvePartOne(String input, boolean isExample) {
-        return populateMap(input).entrySet().stream()
-                .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
-                .limit(3)
-                .mapToLong(Map.Entry::getKey)
-                .reduce(1L, (a, b) -> a * b);
+        return solve(input, Comparator.reverseOrder());
     }
 
     @Override
     public Object solvePartTwo(String input, boolean isExample) {
-        return populateMap(input).entrySet().stream()
-                .sorted(Map.Entry.comparingByValue())
+        return solve(input, Comparator.naturalOrder());
+    }
+
+    private long solve(String input, Comparator<Long> order) {
+        return Parser.toList(input).stream()
+                .map(Long::parseLong)
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                .entrySet()
+                .stream()
+                .sorted(Map.Entry.comparingByValue(order))
                 .limit(3)
                 .mapToLong(Map.Entry::getKey)
                 .reduce(1L, (a, b) -> a * b);
-    }
-
-    private HashMap<Integer, Integer> populateMap(String input) {
-        List<Integer> inputList =
-                Parser.toList(input).stream().map(Integer::parseInt).toList();
-        HashMap<Integer, Integer> map = new HashMap<>();
-        for (Integer number : inputList) {
-            if (!map.containsKey(number)) {
-                map.put(number, 1);
-            } else {
-                map.replace(number, map.get(number), map.get(number) + 1);
-            }
-        }
-        return map;
     }
 }
