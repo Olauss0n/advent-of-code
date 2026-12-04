@@ -1,5 +1,6 @@
 package aoc.day;
 
+import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -31,7 +32,11 @@ public abstract class AdventOfCodeBaseTest {
     }
 
     protected String getExampleInputPartTwo() {
-        return getExampleInput();
+        try {
+            return Reader.readExampleInputPartTwo(getSolver().getClass());
+        } catch (FileNotFoundException e) {
+            return getExampleInput();
+        }
     }
 
     @BeforeEach
@@ -101,7 +106,7 @@ public abstract class AdventOfCodeBaseTest {
         } catch (IncorrectExampleException e) {
             System.out.printf("There is no correct example solution for part %d.\n", part.number);
         } catch (FileNotFoundException e) {
-            System.out.printf("File was not found: %s.\n", e.getMessage());
+            Assumptions.abort("Missing example file: " + e.getMessage());
         }
     }
 
