@@ -17,7 +17,22 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public abstract class AdventOfCodeBaseTest {
 
-    protected abstract AdventOfCodeSolver getSolver();
+    private AdventOfCodeSolver solver;
+
+    protected AdventOfCodeSolver getSolver() {
+        if (solver == null) {
+            try {
+                String solverClassName = getClass().getName().replaceFirst("Test$", "");
+                Class<?> solverClass = Class.forName(solverClassName);
+                solver = (AdventOfCodeSolver)
+                        solverClass.getDeclaredConstructor().newInstance();
+            } catch (Exception e) {
+                throw new IllegalStateException(
+                        "Could not instantiate solver for " + getClass().getSimpleName(), e);
+            }
+        }
+        return solver;
+    }
 
     protected abstract Object getExampleSolutionPartOne();
 
