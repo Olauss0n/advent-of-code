@@ -20,14 +20,6 @@ public interface AdventOfCodeSolver {
         System.out.println("-".repeat(output.length()));
     }
 
-    default void runPartOne(String input, boolean isExample) {
-        System.out.println("Part 1: \n" + solvePartOne(input, isExample));
-    }
-
-    default void runPartTwo(String input, boolean isExample) {
-        System.out.println("Part 2: \n" + solvePartTwo(input, isExample));
-    }
-
     private String getYearAndDay() {
         return "year: " + getYear() + ", day: " + getDay();
     }

@@ -38,6 +38,14 @@ public abstract class AdventOfCodeBaseTest {
 
     protected abstract Object getExampleSolutionPartTwo();
 
+    protected Object getExpectedSolutionPartOne() {
+        return null;
+    }
+
+    protected Object getExpectedSolutionPartTwo() {
+        return null;
+    }
+
     protected String getInput() {
         return Reader.readInput(getSolver().getClass());
     }
@@ -61,21 +69,36 @@ public abstract class AdventOfCodeBaseTest {
 
     @Test
     public void testPartOne() {
-        try {
-            getSolver().runPartOne(getInput(), false);
-        } catch (NotImplementedException e) {
-            System.out.println("Part 1: \nNot implemented.");
-        }
+        runAndVerifyPart(Part.ONE);
     }
 
     @Test
     public void testPartTwo() {
+        runAndVerifyPart(Part.TWO);
+    }
+
+    private void runAndVerifyPart(Part part) {
         try {
-            getSolver().runPartTwo(getInput(), false);
+            String input = getInput();
+            Object actual = switch (part) {
+                case ONE -> getSolver().solvePartOne(input, false);
+                case TWO -> getSolver().solvePartTwo(input, false);
+            };
+            System.out.printf("Part %d: \n%s\n", part.number, actual);
+
+            Object expected = switch (part) {
+                case ONE -> getExpectedSolutionPartOne();
+                case TWO -> getExpectedSolutionPartTwo();
+            };
+            if (expected != null) {
+                assertSolutionMatches(expected, actual, "Part " + part.number + " real solution mismatch.");
+            }
+        } catch (FileNotFoundException e) {
+            Assumptions.abort("Real input file missing: " + e.getMessage());
         } catch (NotImplementedException e) {
-            System.out.println("Part 2: \nNot implemented.");
+            System.out.printf("Part %d: \nNot implemented.\n", part.number);
         } catch (NoPuzzleAvailableException e) {
-            System.out.println("Part 2: \nNo puzzle is available for this part.");
+            System.out.printf("Part %d: \nNo puzzle available.\n", part.number);
         }
     }
 

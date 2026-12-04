@@ -1,7 +1,6 @@
 package aoc.day.y2026;
 
 import aoc.day.AdventOfCodeBaseTest;
-import aoc.util.exception.NotImplementedException;
 
 public class Day03Test extends AdventOfCodeBaseTest {
     @Override
@@ -12,5 +11,15 @@ public class Day03Test extends AdventOfCodeBaseTest {
     @Override
     protected Object getExampleSolutionPartTwo() {
         return 6;
+    }
+
+    @Override
+    protected Object getExpectedSolutionPartOne() {
+        return 334;
+    }
+
+    @Override
+    protected Object getExpectedSolutionPartTwo() {
+        return 1620;
     }
 }

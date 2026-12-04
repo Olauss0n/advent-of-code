@@ -19,4 +19,14 @@ public class Day13Test extends AdventOfCodeBaseTest {
     protected Object getExampleSolutionPartTwo() {
         throw new NoExampleSolutionGivenException();
     }
+
+    @Override
+    protected Object getExpectedSolutionPartOne() {
+        return 29388;
+    }
+
+    @Override
+    protected Object getExpectedSolutionPartTwo() {
+        return 99548032866004L;
+    }
 }

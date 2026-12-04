@@ -13,7 +13,7 @@ public class Day03 implements AdventOfCodeSolver {
 
     @Override
     public Object solvePartTwo(String input, boolean isExample) {
-        String regexRemoval = "don't\\(\\)(?:(?!do\\(\\)).)*do\\(\\)";
+        String regexRemoval = "(?s)don't\\(\\)(?:(?!do\\(\\)).)*(?:do\\(\\)|\\z)";
         String filteredInput = input.replaceAll(regexRemoval, "");
         return commonPart(filteredInput);
     }

@@ -14,4 +14,9 @@ public class Day12Test extends AdventOfCodeBaseTest {
     protected Object getExampleSolutionPartTwo() {
         throw new NotImplementedException();
     }
+
+    @Override
+    protected Object getExpectedSolutionPartOne() {
+        return 524;
+    }
 }

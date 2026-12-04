@@ -12,4 +12,9 @@ public class Day23Test extends AdventOfCodeBaseTest {
     protected Object getExampleSolutionPartTwo() {
         return "co,de,ka,ta";
     }
+
+    @Override
+    protected Object getExpectedSolutionPartOne() {
+        return 1240;
+    }
 }

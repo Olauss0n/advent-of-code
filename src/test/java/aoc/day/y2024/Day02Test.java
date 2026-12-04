@@ -12,4 +12,14 @@ public class Day02Test extends AdventOfCodeBaseTest {
     protected Object getExampleSolutionPartTwo() {
         return 4;
     }
+
+    @Override
+    protected Object getExpectedSolutionPartOne() {
+        return 631;
+    }
+
+    @Override
+    protected Object getExpectedSolutionPartTwo() {
+        return 665;
+    }
 }
