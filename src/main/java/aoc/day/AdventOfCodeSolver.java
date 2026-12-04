@@ -24,13 +24,13 @@ public interface AdventOfCodeSolver {
         return "year: " + getYear() + ", day: " + getDay();
     }
 
-    private int getYear() {
+    default int getYear() {
         String packageName = this.getClass().getPackageName();
         String year = packageName.substring(packageName.lastIndexOf('.') + 1).substring(1);
         return Integer.parseInt(year);
     }
 
-    private int getDay() {
+    default int getDay() {
         String className = this.getClass().getSimpleName();
         String day = className.replaceAll("[^0-9]", "");
         return Integer.parseInt(day);

@@ -10,10 +10,17 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
+import java.time.Clock;
+import java.time.DateTimeException;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 
 public class InputFetcher {
 
     public static void fetchInput(int year, int day) throws IOException, InterruptedException {
+        if (isLocked(year, day)) {
+            return;
+        }
 
         Path path = createPath(year, day);
         String sessionCookie = getSessionToken();
@@ -63,5 +70,23 @@ public class InputFetcher {
 
     private static String getSessionToken() throws IOException {
         return Files.readString(Paths.get("session-cookie.txt")).trim();
+    }
+
+    private static final ZoneId AOC_ZONE = ZoneId.of("Europe/Stockholm");
+
+    private static boolean isLocked(int year, int day) {
+        return isLocked(year, day, Clock.system(AOC_ZONE));
+    }
+
+    private static boolean isLocked(int year, int day, Clock clock) {
+        if (day < 1 || day > 25) {
+            return true;
+        }
+        try {
+            ZonedDateTime unlockTime = ZonedDateTime.of(year, 12, day, 6, 0, 0, 0, AOC_ZONE);
+            return ZonedDateTime.now(clock.withZone(AOC_ZONE)).isBefore(unlockTime);
+        } catch (DateTimeException e) {
+            return true;
+        }
     }
 }
