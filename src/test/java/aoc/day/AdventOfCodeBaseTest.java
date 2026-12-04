@@ -71,25 +71,22 @@ public abstract class AdventOfCodeBaseTest {
 
     private void verifyExample(Part part) {
         try {
-            String input =
-                    switch (part) {
-                        case ONE -> getExampleInput();
-                        case TWO -> getExampleInputPartTwo();
-                    };
-            Object expected =
-                    switch (part) {
-                        case ONE -> getExampleSolutionPartOne();
-                        case TWO -> getExampleSolutionPartTwo();
-                    };
+            String input = switch (part) {
+                case ONE -> getExampleInput();
+                case TWO -> getExampleInputPartTwo();
+            };
+            Object expected = switch (part) {
+                case ONE -> getExampleSolutionPartOne();
+                case TWO -> getExampleSolutionPartTwo();
+            };
             if (expected == null) {
                 System.out.printf("Example part %d: No solution provided to verify against.", part.number);
                 return;
             }
-            Object actual =
-                    switch (part) {
-                        case ONE -> getSolver().solvePartOne(input, true);
-                        case TWO -> getSolver().solvePartTwo(input, true);
-                    };
+            Object actual = switch (part) {
+                case ONE -> getSolver().solvePartOne(input, true);
+                case TWO -> getSolver().solvePartTwo(input, true);
+            };
 
             System.out.printf("Example part %d: \n%s\n", part.number, actual);
             assertSolutionMatches(expected, actual, "Part " + part + " example solution mismatch.");

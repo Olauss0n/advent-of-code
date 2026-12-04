@@ -19,9 +19,12 @@ public class Day10 implements AdventOfCodeSolver {
             String indicatorLights = line.split(" ")[0].replaceAll("[\\[\\]]", "");
             List<List<Integer>> buttons = parseButtons(line);
             String startState = ".".repeat(indicatorLights.length());
-            result += SearchUtil.bfs(startState, state -> state.equals(indicatorLights), current -> buttons.stream()
-                            .map(button -> toggle(current, button))
-                            .toList())
+            result += SearchUtil.bfs(
+                            startState,
+                            state -> state.equals(indicatorLights),
+                            current -> buttons.stream()
+                                    .map(button -> toggle(current, button))
+                                    .toList())
                     .distance();
         }
         return result;

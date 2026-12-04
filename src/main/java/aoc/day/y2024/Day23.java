@@ -22,12 +22,14 @@ public class Day23 implements AdventOfCodeSolver {
         }
 
         Set<Set<String>> interConnections = new HashSet<>();
-        connections.keySet().forEach(first -> connections.get(first).stream()
-                .filter(second -> !second.equals(first))
-                .forEach(second -> connections.get(second).stream()
-                        .filter(third ->
-                                !third.equals(first) && connections.get(third).contains(first))
-                        .forEach(third -> interConnections.add(Set.of(first, second, third)))));
+        connections
+                .keySet()
+                .forEach(first -> connections.get(first).stream()
+                        .filter(second -> !second.equals(first))
+                        .forEach(second -> connections.get(second).stream()
+                                .filter(third -> !third.equals(first)
+                                        && connections.get(third).contains(first))
+                                .forEach(third -> interConnections.add(Set.of(first, second, third)))));
 
         List<Set<String>> result = interConnections.stream()
                 .filter(sublist -> sublist.stream().anyMatch(elem -> elem.startsWith("t")))
